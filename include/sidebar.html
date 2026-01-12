@@ -1,0 +1,170 @@
+<aside class="sidebar" id="mainSidebar">
+	<div class="sidebar__section">
+		<p class="sidebar__label">MAIN</p>
+		<ul class="sidebar__menu">
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+						<span>Dashboard</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="dashboard.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Overview</a></li>
+					<!-- <li><a href="dashboard-analytics.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Analytics</a></li> -->
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="sidebar__section">
+		<p class="sidebar__label">COMPONENTS</p>
+		<ul class="sidebar__menu">
+			<!-- Books -->
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+						<span>Books</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Book List</a></li>
+					<li class="sidebar__nested-item">
+						<button class="sidebar__nested-toggle" type="button" onclick="event.stopPropagation(); this.closest('.sidebar__nested-item').classList.toggle('open')">
+							<span class="sidebar__dot"></span>
+							<span>Add Book</span>
+							<svg class="sidebar__nested-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+						</button>
+						<ul class="sidebar__nested-menu">
+							<li><a href="create.html" class="sidebar__nested-link">Single Book</a></li>
+							<!-- <li><a href="import-book.html" class="sidebar__nested-link">Bulk Import</a></li> -->
+						</ul>
+					</li>
+					<!-- <li><a href="categories-book.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Categories</a></li> -->
+				</ul>
+			</li>
+
+			<!-- Authors -->
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+						<span>Authors</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index-author.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Author List</a></li>
+					<li><a href="create-author.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Add Author</a></li>
+				</ul>
+			</li>
+
+			<!-- Publishers -->
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></svg>
+						<span>Publishers</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index-publisher.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Publisher List</a></li>
+					<li><a href="create-publisher.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Add Publisher</a></li>
+				</ul>
+			</li>
+
+			<!-- Genres -->
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+						<span>Genres</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index-genre.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Genre List</a></li>
+					<li><a href="create-genre.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Add Genre</a></li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="sidebar__section">
+		<p class="sidebar__label">USER MANAGEMENT</p>
+		<ul class="sidebar__menu">
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+						<span>Users</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index-user.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>User List</a></li>
+					<li><a href="create-user.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Add User</a></li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+
+	<div class="sidebar__section">
+		<p class="sidebar__label">TRANSACTIONS</p>
+		<ul class="sidebar__menu">
+			<li class="sidebar__menu-item">
+				<button class="sidebar__menu-toggle" type="button" onclick="this.closest('.sidebar__menu-item').classList.toggle('open')">
+					<div class="sidebar__menu-left">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+						<span>Book Rentals</span>
+					</div>
+					<svg class="sidebar__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+				</button>
+				<ul class="sidebar__submenu">
+					<li><a href="index-rental.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Rental List</a></li>
+					<li><a href="create-rental.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Create Rental</a></li>
+					<!-- <li><a href="overdue-rental.html" class="sidebar__submenu-link"><span class="sidebar__dot"></span>Overdue Rentals</a></li> -->
+				</ul>
+			</li>
+		</ul>
+	</div>
+</aside>
+
+<style>
+.sidebar { width: 260px; min-height: 100vh; background: #fff; border-right: 1px solid #ebedf3; padding: 15px 0; overflow-y: auto; }
+.sidebar__section { margin-bottom: 5px; }
+.sidebar__label { font-size: 11px; font-weight: 600; color: #a1a5b7; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 20px 8px; margin: 0; }
+.sidebar__menu { list-style: none; margin: 0; padding: 0; }
+.sidebar__menu-item { position: relative; }
+.sidebar__menu-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 20px; background: none; border: none; color: #5e6278; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: left; }
+.sidebar__menu-toggle:hover { color: #5d78ff; background: #f4f6fa; }
+.sidebar__menu-item.open > .sidebar__menu-toggle { color: #5d78ff; }
+.sidebar__menu-left { display: flex; align-items: center; gap: 10px; }
+.sidebar__menu-toggle svg { color: #a1a5b7; flex-shrink: 0; }
+.sidebar__menu-toggle:hover svg, .sidebar__menu-item.open > .sidebar__menu-toggle svg { color: #5d78ff; }
+.sidebar__arrow { transition: transform 0.2s; }
+.sidebar__menu-item.open > .sidebar__menu-toggle .sidebar__arrow { transform: rotate(180deg); }
+.sidebar__submenu { display: none; list-style: none; margin: 0; padding: 5px 0; background: #fafbfc; }
+.sidebar__menu-item.open > .sidebar__submenu { display: block; }
+.sidebar__submenu-link { display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 48px; color: #a1a5b7; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+.sidebar__submenu-link:hover, .sidebar__submenu-link.active { color: #5d78ff; }
+.sidebar__dot { width: 6px; height: 6px; border-radius: 50%; background: #a1a5b7; flex-shrink: 0; }
+.sidebar__submenu-link:hover .sidebar__dot, .sidebar__submenu-link.active .sidebar__dot { background: #5d78ff; }
+.sidebar__nested-item { position: relative; }
+.sidebar__nested-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 20px 8px 48px; background: none; border: none; color: #a1a5b7; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: left; }
+.sidebar__nested-toggle:hover { color: #5d78ff; }
+.sidebar__nested-arrow { margin-left: auto; transition: transform 0.2s; }
+.sidebar__nested-item.open > .sidebar__nested-toggle { color: #5d78ff; }
+.sidebar__nested-item.open > .sidebar__nested-toggle .sidebar__dot { background: #5d78ff; }
+.sidebar__nested-item.open > .sidebar__nested-toggle .sidebar__nested-arrow { transform: rotate(180deg); }
+.sidebar__nested-menu { display: none; list-style: none; margin: 0; padding: 5px 0; background: #f4f6fa; }
+.sidebar__nested-item.open > .sidebar__nested-menu { display: block; }
+.sidebar__nested-link { display: block; padding: 6px 20px 6px 72px; color: #a1a5b7; text-decoration: none; font-size: 12px; font-weight: 500; transition: all 0.2s; position: relative; }
+.sidebar__nested-link::before { content: ''; position: absolute; left: 58px; top: 50%; transform: translateY(-50%); width: 4px; height: 4px; border-radius: 50%; background: #c4c4c4; }
+.sidebar__nested-link:hover, .sidebar__nested-link.active { color: #5d78ff; }
+.sidebar__nested-link:hover::before, .sidebar__nested-link.active::before { background: #5d78ff; }
+</style>

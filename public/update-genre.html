@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Edit Genre | Book Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+  <div id="navbarInclude" data-include="../include/navbar.html"></div>
+  <div class="layout-wrapper">
+    <div id="sidebarInclude" data-include="../include/sidebar.html"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <main class="content-area">
+      <div class="container">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white border-0 pb-0">
+            <h2 class="h4 mb-0">Edit genre</h2>
+          </div>
+          <div class="card-body">
+            <form id="genreUpdateForm" class="row g-3">
+              <input type="hidden" id="genreId">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Name *</label>
+                <input type="text" id="name" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" rows="4" class="form-control" placeholder="Short description..."></textarea>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 pt-3">
+                <a href="index-genre.html" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update genre</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="footerInclude" class="layout-footer" data-include="../include/footer.html"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll('[data-include]').forEach((node) => {
+      fetch(node.dataset.include)
+        .then((res) => (res.ok ? res.text() : Promise.reject(res.statusText)))
+        .then((html) => { node.innerHTML = html; window.initLayout?.(); })
+        .catch(() => { node.innerHTML = '<div class="alert alert-warning m-0">Unable to load layout section.</div>'; });
+    });
+  </script>
+  <script>
+    (() => {
+      const API_HOST = `${window.location.protocol}//${window.location.hostname}:8080`;
+      const apiUrl = (path) => `${API_HOST}${path}`;
+      
+      const API_BASE = apiUrl('/api/genres');
+      const API_GENRE = apiUrl('/api/genres');
+      
+      const form = document.getElementById('genreUpdateForm');
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+
+      if (!id) {
+        alert('Thiếu ID thể loại');
+        window.location.href = 'index-genre.html';
+        return;
+      }
+
+      // Load genre data
+      fetch(`${API_GENRE}?id=${encodeURIComponent(id)}`)
+        .then(async (res) => {
+          if (!res.ok) {
+            const error = await res.json();
+            throw new Error(error?.error ?? 'Không tìm thấy thể loại.');
+          }
+          return res.json();
+        })
+        .then((genre) => {
+          console.log('Loaded genre:', genre);
+          
+          document.getElementById('genreId').value = genre.id;
+          document.getElementById('name').value = genre.name ?? '';
+          document.getElementById('description').value = genre.description ?? '';
+        })
+        .catch((error) => {
+          alert(error.message);
+          window.location.href = 'index-genre.html';
+        });
+
+      // Handle form submit
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        
+        try {
+          const data = {
+            id: parseInt(id),
+            name: document.getElementById('name').value.trim(),
+            description: document.getElementById('description').value.trim() || ''
+          };
+
+          console.log('Sending update data:', data);
+
+          const res = await fetch(API_BASE, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          
+          const result = await res.json();
+          console.log('Response:', result);
+          
+          if (!res.ok || result?.error) {
+            throw new Error(result?.error || 'Cập nhật thất bại');
+          }
+          
+          alert('Cập nhật thể loại thành công!');
+          window.location.href = 'index-genre.html';
+        } catch (err) {
+          console.error('Update error:', err);
+          alert(err.message || 'An unexpected error occurred.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

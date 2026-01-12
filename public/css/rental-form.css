@@ -1,0 +1,168 @@
+.book-item {
+	border: 1px solid #dee2e6;
+	border-radius: 0.375rem;
+	padding: 1rem;
+	margin-bottom: 1rem;
+	background-color: #f8f9fa;
+	position: relative;
+	transition: background-color 0.2s ease;
+}
+.book-item:hover {
+	background-color: #f8f9fa;
+}
+.book-item .btn-remove {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+}
+.book-cover-small {
+	width: 80px;
+	height: 110px;
+	object-fit: cover;
+	border-radius: 0.25rem;
+}
+#bookSearchModal .book-search-item {
+	cursor: pointer;
+	border: 1px solid #dee2e6;
+	border-radius: 0.375rem;
+	padding: 0.75rem;
+	margin-bottom: 0.5rem;
+	transition: all 0.2s;
+}
+#bookSearchModal .book-search-item:hover {
+	background-color: #e7f3ff;
+	border-color: #0d6efd;
+}
+#bookSearchModal .book-search-item img {
+	width: 50px;
+	height: 70px;
+	object-fit: cover;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.user-search-container {
+	position: relative;
+}
+.user-search-results {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	max-height: 300px;
+	overflow-y: auto;
+	background: white;
+	border: 1px solid #dee2e6;
+	border-top: none;
+	border-radius: 0 0 0.375rem 0.375rem;
+	box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+	z-index: 1000;
+	display: block;
+}
+.user-search-results:empty {
+	display: none;
+}
+.user-search-item {
+	padding: 0.75rem;
+	border-bottom: 1px solid #f0f0f0;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+.user-search-item:hover {
+	background-color: #f8f9fa;
+}
+.user-search-item:last-child {
+	border-bottom: none;
+}
+.user-search-item.create-new {
+	background-color: #e7f3ff;
+	color: #0d6efd;
+	font-weight: 500;
+}
+.user-search-item.create-new:hover {
+	background-color: #d0e8ff;
+}
+.selected-user-card {
+	padding: 1rem;
+	background-color: #f8f9fa;
+	border: 1px solid #dee2e6;
+	border-radius: 0.375rem;
+}
+.new-user-form {
+	padding: 1.5rem;
+	background-color: #f8f9fa;
+	border: 1px solid #dee2e6;
+	border-radius: 0.375rem;
+}
+.books-empty-state {
+	text-align: center;
+	padding: 3rem 1rem;
+	background-color: #f8f9fa;
+	border: 2px dashed #dee2e6;
+	border-radius: 0.375rem;
+	color: #6c757d;
+}
+.selected-book-card {
+	background-color: #ffffff;
+	border: 1px solid #dee2e6;
+	transition: box-shadow 0.2s;
+}
+.selected-book-card:hover {
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.book-cover {
+	border-radius: 0.25rem;
+	object-fit: cover;
+}
+.book-search-item {
+	padding: 0.75rem;
+	border-bottom: 1px solid #f0f0f0;
+	transition: background-color 0.2s;
+}
+.book-search-item:hover:not(.bg-light) {
+	background-color: #f8f9fa;
+	cursor: pointer;
+}
+.book-search-item:last-child {
+	border-bottom: none;
+}
+.book-search-item.bg-light {
+	cursor: default;
+}
+.form-label.required::after {
+	content: " *";
+	color: #dc3545;
+}
+.cover-preview {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin-top: 1rem;
+}
+@media (max-width: 768px) {
+	.user-search-results {
+		max-height: 200px;
+	}
+	
+	.selected-book-card img {
+		width: 50px !important;
+		height: 70px !important;
+	}
+}
+.badge.bg-success {
+	font-size: 0.75rem;
+	padding: 0.25rem 0.5rem;
+}
+#bookSearchModal .modal-body {
+	padding: 1.5rem;
+}
+#bookSearchModal .book-search-item img {
+	transition: transform 0.2s;
+}
+#bookSearchModal .book-search-item:hover img {
+	transform: scale(1.05);
+}
+.btn-group > .btn {
+	margin-left: 0.25rem;
+}
+.btn-group > .btn:first-child {
+	margin-left: 0;
+}

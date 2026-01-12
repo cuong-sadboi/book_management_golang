@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>User Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+	<div id="navbarInclude" data-include="../include/navbar.html"></div>
+	<div class="layout-wrapper">
+		<div id="sidebarInclude" data-include="../include/sidebar.html"></div>
+		<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+		<main class="content-area">
+			<div class="container py-4">
+				<h1 class="mb-4 text-primary" style="font-size: 25px;">User Management</h1>
+
+				<div class="controls row g-2 align-items-center mb-4">
+					<div class="col-12 col-md-4">
+						<input id="search" class="form-control" type="search" placeholder="Search by name, username, email...">
+					</div>
+					<div class="col-auto">
+						<select id="perPage" class="form-select">
+							<option value="5">5</option><option value="10" selected>10</option><option value="25">25</option>
+						</select>
+					</div>
+<!-- filepath: c:\xampp_8.12\htdocs\book_management_golang\public\index-user.html -->
+<!-- ...existing code... -->
+                    <div class="col d-flex flex-wrap gap-2 justify-content-end">
+                        <button id="btnRefresh" class="btn btn-outline-primary">Refresh</button>
+                        <button id="btnAdd" class="btn btn-primary">Create</button>
+                        <button id="btnExportExcel" class="btn btn-success">Export CSV</button>
+                        <button id="btnImportCSV" class="btn btn-info">Import CSV</button>
+                    </div>
+<!-- ...existing code... -->
+				</div>
+
+				<div class="table-responsive shadow-sm rounded">
+					<table class="table table-striped table-hover align-middle mb-3">
+						<thead>
+							<tr>
+								<th><input id="selectAll" type="checkbox"></th>
+								<th data-sort="name">Name</th>
+								<th data-sort="username">Username</th>
+								<th data-sort="email">Email</th>
+								<th data-sort="age">Age</th>
+								<th data-sort="location">Location</th>
+								<th data-sort="created_at">Created At</th>
+								<th data-sort="note">Note</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody id="tbody"></tbody>
+					</table>
+				</div>
+
+				<div class="d-flex align-items-center justify-content-between">
+					<div id="selectedCount" class="text-muted small">Selected: 0</div>
+					<div class="pagination btn-group flex-wrap" id="pagination"></div>
+				</div>
+			</div>
+		</main>
+	</div>
+	<div id="footerInclude" class="layout-footer" data-include="../include/footer.html"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll('[data-include]').forEach((node) => {
+      fetch(node.dataset.include)
+        .then((res) => (res.ok ? res.text() : Promise.reject(res.statusText)))
+        .then((html) => { node.innerHTML = html; window.initLayout?.(); })
+        .catch(() => { node.innerHTML = '<div class="alert alert-warning m-0">Unable to load layout section.</div>'; });
+    });
+  </script>
+  <script src="js/users.js"></script>
+</body>
+</html>

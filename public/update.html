@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Edit Book | Book Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+  <div id="navbarInclude" data-include="../include/navbar.html"></div>
+  <div class="layout-wrapper">
+    <div id="sidebarInclude" data-include="../include/sidebar.html"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <main class="content-area">
+      <div class="container">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white border-0 pb-0">
+            <h2 class="h4 mb-0">Edit book</h2>
+          </div>
+          <div class="card-body">
+            <form id="updateForm" enctype="multipart/form-data" class="row g-3 align-items-start">
+              <input type="hidden" name="id" id="bookId">
+              <div class="col-md-6">
+                <label for="isbn" class="form-label">Book ID *</label>
+                <input type="text" id="isbn" name="isbn" class="form-control" required>
+
+                <label for="title" class="form-label mt-3">Title *</label>
+                <input type="text" id="title" name="title" class="form-control" required>
+
+                <label for="author" class="form-label mt-3">Author</label>
+                <select id="author" name="author" class="form-select">
+                  <option value="">-- Select author --</option>
+                </select>
+
+                <label for="publisher" class="form-label mt-3">Publisher</label>
+                <select id="publisher" name="publisher" class="form-select">
+                  <option value="">-- Select publisher --</option>
+                </select>
+
+                <label for="year" class="form-label mt-3">Year Published</label>
+                <input type="number" id="year" name="year" class="form-control" min="0" max="2100">
+
+                <label for="genre" class="form-label mt-3">Genre</label>
+                <select id="genre" name="genre" class="form-select">
+                  <option value="">-- Select genre --</option>
+                </select>
+
+                <label for="price" class="form-label mt-3">Price *</label>
+                <input type="number" step="0.01" id="price" name="price" class="form-control" required>
+
+                <label for="stock" class="form-label mt-3">Stock *</label>
+                <input type="number" id="stock" name="stock" class="form-control" min="0" required>
+
+                <label for="status" class="form-label mt-3">Status *</label>
+                <select id="status" name="status" class="form-select" required>
+                  <option value="published">Published</option>
+                  <option value="out_of_print">Out of Print</option>
+                </select>
+
+                <div class="form-check form-switch mt-3">
+                  <input class="form-check-input" type="checkbox" id="isRental" name="is_rental" value="1">
+                  <label class="form-check-label" for="isRental">Allow rental</label>
+                </div>
+
+                <label for="shelf_location" class="form-label mt-3">Shelf location</label>
+                <input type="text" id="shelf_location" name="shelf_location" class="form-control" placeholder="e.g., A3-12">
+              </div>
+
+              <div class="col-md-6">
+                <label for="cover_image" class="form-label">Replace cover</label>
+                <input type="file" id="cover_image" name="cover_image" class="form-control" accept="image/png,image/jpeg,image/webp">
+                <div class="form-text">PNG, JPG, or WebP up to 2 MB. Leave empty to keep current cover.</div>
+                <div class="mb-3">
+                  <img id="coverPreview" src="https://via.placeholder.com/220x300?text=No+Cover" alt="Cover" class="cover-preview border rounded">
+                </div>
+              </div>
+
+              <div class="col-12 d-flex justify-content-end gap-2 pt-3">
+                <a href="index.html" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update book</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="footerInclude" class="layout-footer" data-include="../include/footer.html"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll('[data-include]').forEach((node) => {
+      fetch(node.dataset.include)
+        .then((res) => (res.ok ? res.text() : Promise.reject(res.statusText)))
+        .then((html) => {
+          node.innerHTML = html;
+          window.initLayout?.();
+        })
+        .catch(() => {
+          node.innerHTML = '<div class="alert alert-warning m-0">Unable to load layout section.</div>';
+        });
+    });
+  </script>
+  <script>
+    const API_HOST = `${window.location.protocol}//${window.location.hostname}:8080`;
+    const apiUrl = (path) => `${API_HOST}${path}`;
+
+    function loadAuthorsSelect(currentValue) {
+      const authorSelect = document.getElementById('author');
+      if (!authorSelect) return;
+
+      fetch(apiUrl('/api/authors?per_page=1000'))
+        .then((res) => res.json())
+        .then((data) => {
+          const items = data.data ?? [];
+          authorSelect.innerHTML = '<option value="">-- Select author --</option>';
+          items.forEach((a) => {
+            const opt = document.createElement('option');
+            opt.value = a.name ?? '';
+            opt.textContent = a.name ?? '';
+            if (currentValue && opt.value === currentValue) opt.selected = true;
+            authorSelect.appendChild(opt);
+          });
+        })
+        .catch(() => {
+          authorSelect.innerHTML = '<option value="">-- Select author --</option>';
+        });
+    }
+
+    function loadPublishersSelect(currentValue) {
+      const publisherSelect = document.getElementById('publisher');
+      if (!publisherSelect) return;
+
+      fetch(apiUrl('/api/publishers?per_page=1000'))
+        .then((res) => res.json())
+        .then((data) => {
+          const items = data.data ?? [];
+          publisherSelect.innerHTML = '<option value="">-- Select publisher --</option>';
+          items.forEach((p) => {
+            const opt = document.createElement('option');
+            opt.value = p.name ?? '';
+            opt.textContent = p.name ?? '';
+            if (currentValue && opt.value === currentValue) opt.selected = true;
+            publisherSelect.appendChild(opt);
+          });
+        })
+        .catch(() => {
+          publisherSelect.innerHTML = '<option value="">-- Select publisher --</option>';
+        });
+    }
+
+    function loadGenresSelect(currentValue) {
+      const genreSelect = document.getElementById('genre');
+      if (!genreSelect) return;
+
+      fetch(apiUrl('/api/genres?per_page=1000'))
+        .then((res) => res.json())
+        .then((data) => {
+          const items = data.data ?? [];
+          genreSelect.innerHTML = '<option value="">-- Select genre --</option>';
+          items.forEach((g) => {
+            const opt = document.createElement('option');
+            opt.value = g.name ?? '';
+            opt.textContent = g.name ?? '';
+            if (currentValue && opt.value === currentValue) opt.selected = true;
+            genreSelect.appendChild(opt);
+          });
+        })
+        .catch(() => {
+          genreSelect.innerHTML = '<option value="">-- Select genre --</option>';
+        });
+    }
+  </script>
+  <script>
+    (() => {
+      const API_BASE = apiUrl('/api/books');
+      const API_BOOK = apiUrl('/api/book');
+      
+      const form = document.getElementById('updateForm');
+      const params = new URLSearchParams(window.location.search);
+      const bookId = params.get('id');
+
+      if (!bookId) {
+        alert('Thiếu ID sách');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Load book data
+      fetch(`${API_BOOK}?id=${encodeURIComponent(bookId)}`)
+        .then(async (res) => {
+          if (!res.ok) {
+            const error = await res.json();
+            throw new Error(error?.error ?? 'Không tìm thấy sách.');
+          }
+          return res.json();
+        })
+        .then((book) => {
+          // Fill form with book data
+          Object.keys(book).forEach(key => {
+            const input = form.elements[key];
+            if (input && input.type !== 'file') {
+              if (input.type === 'checkbox') {
+                input.checked = Boolean(Number(book[key]));
+              } else {
+                input.value = book[key] ?? '';
+              }
+            }
+          });
+
+          // Set hidden id field
+          document.getElementById('bookId').value = bookId;
+
+          // Load selects with current values
+          loadAuthorsSelect(book.author);
+          loadPublishersSelect(book.publisher);
+          loadGenresSelect(book.genre);
+
+          // Update cover preview
+          const coverPreview = document.getElementById('coverPreview');
+          if (book.cover_image && coverPreview) {
+            coverPreview.src = book.cover_image;
+          }
+        })
+        .catch((error) => {
+          alert(error.message);
+          window.location.href = 'index.html';
+        });
+
+      // Handle form submit
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const fileInput = document.getElementById('cover_image');
+        const hasNewFile = fileInput && fileInput.files && fileInput.files.length > 0;
+        
+        try {
+          let response;
+          
+          if (hasNewFile) {
+            // Use FormData for file upload
+            const formData = new FormData();
+            
+            // Add all form fields manually
+            formData.append('id', bookId);
+            formData.append('_method', 'PUT');
+            formData.append('isbn', document.getElementById('isbn').value.trim());
+            formData.append('title', document.getElementById('title').value.trim());
+            formData.append('author', document.getElementById('author').value);
+            formData.append('publisher', document.getElementById('publisher').value);
+            formData.append('year', document.getElementById('year').value || '0');
+            formData.append('genre', document.getElementById('genre').value);
+            formData.append('price', document.getElementById('price').value || '0');
+            formData.append('stock', document.getElementById('stock').value || '0');
+            formData.append('status', document.getElementById('status').value);
+            formData.append('is_rental', document.getElementById('isRental').checked ? '1' : '0');
+            formData.append('shelf_location', document.getElementById('shelf_location').value.trim());
+            
+            // Add the file
+            formData.append('cover_image', fileInput.files[0]);
+
+            response = await fetch(API_BASE, {
+              method: 'POST',
+              body: formData
+            });
+          } else {
+            // Use JSON for non-file updates
+            const data = {
+              id: parseInt(bookId),
+              isbn: document.getElementById('isbn').value.trim(),
+              title: document.getElementById('title').value.trim(),
+              author: document.getElementById('author').value,
+              publisher: document.getElementById('publisher').value,
+              year: parseInt(document.getElementById('year').value) || 0,
+              genre: document.getElementById('genre').value,
+              price: parseFloat(document.getElementById('price').value) || 0,
+              stock: parseInt(document.getElementById('stock').value) || 0,
+              status: document.getElementById('status').value,
+              is_rental: document.getElementById('isRental').checked ? 1 : 0,
+              shelf_location: document.getElementById('shelf_location').value.trim()
+            };
+
+            response = await fetch(API_BASE, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            });
+          }
+
+          const result = await response.json();
+          
+          if (!response.ok || result.error) {
+            throw new Error(result.error ?? 'Cập nhật thất bại');
+          }
+
+          alert('Cập nhật sách thành công!');
+          window.location.href = 'index.html';
+        } catch (error) {
+          console.error('Update error:', error);
+          alert('Lỗi: ' + error.message);
+        }
+      });
+
+      // Preview cover image when selected
+      document.getElementById('cover_image')?.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.getElementById('coverPreview').src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
